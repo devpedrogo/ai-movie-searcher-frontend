@@ -1,18 +1,12 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MovieService } from './services/movie-service';
 import { TmdbMedia } from './models/movie-model';
 
-// Componentes do Angular Material
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { MatChipsModule } from '@angular/material/chips';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -20,60 +14,53 @@ import { MatChipsModule } from '@angular/material/chips';
   imports: [
     CommonModule,
     FormsModule,
-    MatToolbarModule,
-    MatInputModule,
-    MatButtonModule,
-    MatCardModule,
     MatIconModule,
-    MatProgressSpinnerModule,
-    MatSlideToggleModule,
-    MatChipsModule
+    MatProgressSpinnerModule
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
   searchQuery: string = '';
-  isAiSearch: boolean = true; // Busca assistida por IA por padrão
   isLoading: boolean = false;
+  hasSearched: boolean = false;
   mediaList: TmdbMedia[] = [];
 
-  constructor(private movieService: MovieService) {}
+  constructor(
+    private movieService: MovieService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   onSearch() {
     if (!this.searchQuery.trim()) return;
 
     this.isLoading = true;
+    this.hasSearched = true;
     this.mediaList = [];
+    this.cdr.detectChanges(); // Força a exibição do spinner de imediato
 
-    if (this.isAiSearch) {
-      this.movieService.searchWithAi(this.searchQuery).subscribe({
-        next: (res) => {
-          this.mediaList = res.results;
-          this.isLoading = false;
-        },
-        error: (err) => {
-          console.error('Erro na busca por IA:', err);
-          this.isLoading = false;
-        }
-      });
-    } else {
-      this.movieService.searchNormal(this.searchQuery).subscribe({
-        next: (res) => {
-          this.mediaList = res.results;
-          this.isLoading = false;
-        },
-        error: (err) => {
-          console.error('Erro na busca normal:', err);
-          this.isLoading = false;
-        }
-      });
-    }
+    // Envia sempre para a rota unificada inteligente
+    this.movieService.searchWithAi(this.searchQuery)
+    .pipe(
+      finalize(() => {
+        this.isLoading = false; // Garante que o spinner NUNCA fica infinito
+        this.cdr.detectChanges(); // Força a remoção do spinner e renderização dos cards
+      })
+    )
+    .subscribe({
+      next: (res) => {
+        this.mediaList = res?.results || [];
+      },
+      error: (err) => {
+        console.error('Erro na chamada HTTP:', err);
+        alert('Erro ao conectar com o servidor backend. Verifique o console.');
+      }
+    });
   }
 
   getPosterUrl(path: string | null): string {
     return path 
       ? `https://image.tmdb.org/t/p/w500${path}` 
-      : 'https://via.placeholder.com/500x750?text=Sem+Imagem';
+      : 'https://via.placeholder.com/500x750/1e1e2f/ffffff?text=Sem+Poster';
   }
 }
