@@ -4,6 +4,8 @@ Interface web moderna para descobrir **filmes e séries** por meio de busca inte
 
 O projeto foi desenvolvido com **Angular 21**, **Angular Material**, **RxJS** e **Server-Side Rendering (SSR)**. A experiência é composta por uma busca central, estados de carregamento e ausência de resultados, além de um grid responsivo com pôsteres, avaliações, sinopse e ano de lançamento.
 
+🌐 **Aplicação em produção:** [https://ai-movie-searcher-frontend.vercel.app/](https://ai-movie-searcher-frontend.vercel.app/)
+
 ---
 
 ## ✨ Visão geral
@@ -280,6 +282,73 @@ npm run serve:ssr:ai-movie-searcher-frontend
 
 ---
 
+## ☁️ Deploy na Vercel
+
+A aplicação está publicada na Vercel em:
+
+### 🌐 [https://ai-movie-searcher-frontend.vercel.app/](https://ai-movie-searcher-frontend.vercel.app/)
+
+O deploy utiliza o repositório `devpedrogo/ai-movie-searcher-frontend` e deve ser configurado com as opções padrão de um projeto Angular.
+
+### Configuração recomendada
+
+| Configuração | Valor |
+|---|---|
+| Framework Preset | Angular |
+| Branch de produção | `main` |
+| Build Command | `npm run build` |
+| Install Command | `npm install` |
+| Node.js | Versão compatível com Angular 21 |
+
+### Deploy a partir da Vercel
+
+1. Acesse o painel da [Vercel](https://vercel.com/).
+2. Selecione **Add New → Project**.
+3. Importe o repositório `devpedrogo/ai-movie-searcher-frontend`.
+4. Confirme o framework Angular detectado automaticamente.
+5. Execute o deploy.
+6. Configure o domínio ou utilize a URL gerada pela Vercel.
+
+O projeto também pode ser atualizado a partir do CLI:
+
+```bash
+npm install -g vercel
+vercel login
+vercel
+```
+
+Para publicar diretamente em produção:
+
+```bash
+vercel --prod
+```
+
+### Backend em produção
+
+O serviço atual aponta para `http://localhost:8080`:
+
+```ts
+private apiUrl = 'http://localhost:8080/api/search';
+```
+
+Essa URL funciona apenas no ambiente local da máquina que executa o frontend. Para que o deploy da Vercel realize buscas, o backend precisa estar disponível publicamente em uma URL HTTPS e o frontend precisa apontar para ela.
+
+Exemplo:
+
+```ts
+private apiUrl = 'https://api.exemplo.com/api/search';
+```
+
+Também é necessário liberar a origem da Vercel nas configurações CORS do backend:
+
+```text
+https://ai-movie-searcher-frontend.vercel.app
+```
+
+Para uma configuração mais segura e flexível, recomenda-se substituir o endereço fixo por uma variável de ambiente ou por um arquivo de configuração por ambiente.
+
+---
+
 ## 🧪 Testes
 
 O projeto utiliza o Vitest como executor de testes através do builder de testes do Angular.
@@ -363,7 +432,9 @@ Para outros ambientes, pode ser interessante substituí-lo por uma variável de 
 ## ⚠️ Observações importantes
 
 - A interface depende de um backend externo.
-- O backend é esperado na porta `8080`.
+- Em desenvolvimento, o backend é esperado na porta `8080`.
+- Na produção da Vercel, o frontend precisa apontar para um backend público acessível por HTTPS.
+- A URL atual está definida diretamente no código e não utiliza variáveis de ambiente.
 - Pôsteres são carregados diretamente do TMDB a partir da URL base `https://image.tmdb.org/t/p/w500`.
 - O placeholder usa `via.placeholder.com` quando não existe pôster.
 - Atualmente, a pesquisa inteligente é acionada pela interface principal.
