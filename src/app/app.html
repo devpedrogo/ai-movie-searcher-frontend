@@ -1,56 +1,15 @@
 <div class="main-wrapper">
-  <!-- Layout Hero Centralizado -->
-  <div class="hero-section" [class.searched]="hasSearched">
-    <h1 class="welcome-title">O que você quer assistir hoje?</h1>
+  <app-search-bar
+    [searched]="hasSearched"
+    [disabled]="isLoading"
+    (search)="onSearch($event)"
+  />
 
-    <div class="search-bar">
-      <mat-icon class="search-icon">search</mat-icon>
-      <input 
-        type="text" 
-        [(ngModel)]="searchQuery" 
-        (keyup.enter)="onSearch()"
-        placeholder="Digite o título que procura ou uma breve descrição..."
-        [disabled]="isLoading"
-      />
-      <button class="send-btn" (click)="onSearch()" [disabled]="isLoading || !searchQuery.trim()">
-        <mat-icon>arrow_forward</mat-icon>
-      </button>
-    </div>
-  </div>
+  <app-loading-indicator *ngIf="isLoading" />
 
-  <!-- Loading State -->
-  <div *ngIf="isLoading" class="loading-container">
-    <mat-spinner diameter="40" color="accent"></mat-spinner>
-    <p>A procurar no catálogo...</p>
-  </div>
-
-  <!-- Grid de Resultados -->
-  <div class="results-container" *ngIf="!isLoading && mediaList.length > 0">
-    <div class="movie-grid">
-      <div class="movie-card" *ngFor="let item of mediaList">
-        <div class="poster-wrapper">
-          <img [src]="getPosterUrl(item.poster_path)" [alt]="item.displayTitle" class="poster-img" />
-          <span class="media-badge" [class.tv]="item.media_type === 'tv'">
-            {{ item.media_type === 'movie' ? 'Filme' : 'Série' }}
-          </span>
-          <div class="rating-badge" *ngIf="item.vote_average">
-            <mat-icon class="star-icon">star</mat-icon>
-            <span>{{ item.vote_average | number:'1.1-1' }}</span>
-          </div>
-        </div>
-
-        <div class="card-details">
-          <h3 class="movie-title" [title]="item.displayTitle">{{ item.displayTitle }}</h3>
-          <p class="movie-year" *ngIf="item.displayDate">{{ item.displayDate | date:'yyyy' }}</p>
-          <p class="movie-overview">{{ item.overview || 'Sinopse não disponível em português.' }}</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Estado Sem Resultados -->
-  <div *ngIf="!isLoading && hasSearched && mediaList.length === 0" class="no-results">
-    <mat-icon class="large-icon">movie_off</mat-icon>
-    <p>Nenhum filme ou série encontrado para esta pesquisa.</p>
-  </div>
+  <app-media-results
+    *ngIf="!isLoading"
+    [mediaList]="mediaList"
+    [hasSearched]="hasSearched"
+  />
 </div>

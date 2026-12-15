@@ -1,27 +1,20 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { MovieService } from './services/movie-service';
 import { TmdbMedia } from './models/movie-model';
-
-import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { finalize } from 'rxjs';
+import { LoadingIndicator } from './components/loading-indicator/loading-indicator';
+import { MediaResults } from './components/media-results/media-results';
+import { SearchBar } from './components/search-bar/search-bar';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    MatIconModule,
-    MatProgressSpinnerModule
-  ],
+  imports: [CommonModule, LoadingIndicator, MediaResults, SearchBar],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  searchQuery: string = '';
   isLoading: boolean = false;
   hasSearched: boolean = false;
   mediaList: TmdbMedia[] = [];
@@ -31,8 +24,8 @@ export class App {
     private cdr: ChangeDetectorRef
   ) {}
 
-  onSearch() {
-    if (!this.searchQuery.trim()) return;
+  onSearch(query: string) {
+    if (!query.trim()) return;
 
     this.isLoading = true;
     this.hasSearched = true;
@@ -40,7 +33,7 @@ export class App {
     this.cdr.detectChanges(); // Força a exibição do spinner de imediato
 
     // Envia sempre para a rota unificada inteligente
-    this.movieService.searchWithAi(this.searchQuery)
+    this.movieService.searchWithAi(query)
     .pipe(
       finalize(() => {
         this.isLoading = false; // Garante que o spinner NUNCA fica infinito
@@ -56,11 +49,5 @@ export class App {
         alert('Erro ao conectar com o servidor backend. Verifique o console.');
       }
     });
-  }
-
-  getPosterUrl(path: string | null): string {
-    return path 
-      ? `https://image.tmdb.org/t/p/w500${path}` 
-      : 'https://via.placeholder.com/500x750/1e1e2f/ffffff?text=Sem+Poster';
   }
 }
