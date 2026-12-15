@@ -1,0 +1,24 @@
+<article class="movie-card">
+  <div class="poster-wrapper">
+    <img
+      [src]="getPosterUrl(item.poster_path)"
+      [alt]="item.displayTitle"
+      class="poster-img"
+    />
+    <span class="media-badge" [class.tv]="item.media_type === 'tv'">
+      {{ item.media_type === 'movie' ? 'Filme' : 'Série' }}
+    </span>
+    <div class="rating-badge" *ngIf="item.vote_average">
+      <mat-icon class="star-icon">star</mat-icon>
+      <span>{{ item.vote_average | number:'1.1-1' }}</span>
+    </div>
+  </div>
+
+  <div class="card-details">
+    <h3 class="movie-title" [title]="item.displayTitle">{{ item.displayTitle }}</h3>
+    <p class="movie-year" *ngIf="item.displayDate">{{ item.displayDate | date:'yyyy' }}</p>
+    <p class="movie-overview">
+      {{ item.overview || 'Sinopse não disponível em português.' }}
+    </p>
+  </div>
+</article>
