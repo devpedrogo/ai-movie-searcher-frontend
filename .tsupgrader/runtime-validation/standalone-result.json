@@ -1,0 +1,157 @@
+{
+  "planHash": "665f1e47cb1b335a9ac1b7bad29d249a24da87e4d9d52524f8843f8255de556e",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-15T02:59:35.9981320Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 51319,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E ai-movie-searcher-frontend@0.0.0 build\r\n\u003E ng build\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[35mBrowser bundles\u001B[39m     \r\n\u001B[1mInitial chunk files\u001B[22m \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m           \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\u001B[2m | \u001B[22m\u001B[1mEstimated transfer size\u001B[22m\r\n\u001B[32mmain-LENSHGLW.js\u001B[39m    \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m            \u001B[2m | \u001B[22m\u001B[36m359.03 kB\u001B[39m\u001B[2m | \u001B[22m               \u001B[36m97.49 kB\u001B[39m\r\n\u001B[32mstyles-ZBVIJ7QN.css\u001B[39m \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m          \u001B[2m | \u001B[22m  \u001B[36m8.04 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m1.30 kB\u001B[39m\r\n\r\n\u001B[1m \u001B[22m                   \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m   \u001B[2m | \u001B[22m\u001B[1m367.08 kB\u001B[22m\u001B[2m | \u001B[22m               \u001B[1m98.80 kB\u001B[22m\r\n\r\n\r\n\u001B[35mServer bundles\u001B[39m      \r\n\u001B[1mInitial chunk files\u001B[22m \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m           \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mserver.mjs\u001B[39m          \u001B[2m | \u001B[22m\u001B[2mserver\u001B[22m          \u001B[2m | \u001B[22m\u001B[36m819.45 kB\u001B[39m\u001B[2m | \u001B[22m                       \r\n\u001B[32mmain.server.mjs\u001B[39m     \u001B[2m | \u001B[22m\u001B[2mmain.server\u001B[22m     \u001B[2m | \u001B[22m\u001B[36m801.36 kB\u001B[39m\u001B[2m | \u001B[22m                       \r\n\u001B[32mpolyfills.server.mjs\u001B[39m\u001B[2m | \u001B[22m\u001B[2mpolyfills.server\u001B[22m\u001B[2m | \u001B[22m\u001B[36m235.00 kB\u001B[39m\u001B[2m | \u001B[22m                       \r\n\u001B[32mchunk-ITOR7NUX.mjs\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m               \u001B[2m | \u001B[22m  \u001B[36m1.38 kB\u001B[39m\u001B[2m | \u001B[22m                       \r\n\u001B[32mchunk-KYQQYI4M.mjs\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m               \u001B[2m | \u001B[22m  \u001B[36m1.01 kB\u001B[39m\u001B[2m | \u001B[22m                       \r\n\r\n\u001B[1mLazy chunk files\u001B[22m    \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m           \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mchunk-KUERU4XA.mjs\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mxhr2\u001B[22m            \u001B[2m | \u001B[22m \u001B[36m12.17 kB\u001B[39m\u001B[2m | \u001B[22m                       \r\n\u001B[32mchunk-LYHAGGDF.mjs\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mxhr2\u001B[22m            \u001B[2m | \u001B[22m \u001B[36m12.07 kB\u001B[39m\u001B[2m | \u001B[22m                       \r\n\r\n\u001B[35mPrerendered 1 static route.\u001B[39m\r\nApplication bundle generation complete. [11.491 seconds] - 2026-12-15T02:59:11.058Z\r\n\r\nOutput location: C:\\Users\\pedro\\Desenvolvimento\\ai-movie-searcher-frontend\\dist\\ai-movie-searcher-frontend\r\n\r\n",
+        "durationMs": 15167
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\r\n\r\n\u003E ai-movie-searcher-frontend@0.0.0 test\r\n\u003E ng test --watch=false\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m               \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m                          \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mspec-app-app.js\u001B[39m                   \u001B[2m | \u001B[22m\u001B[2mspec-app-app\u001B[22m                   \u001B[2m | \u001B[22m \u001B[36m29.91 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mstyles.css\u001B[39m                        \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m                         \u001B[2m | \u001B[22m  \u001B[36m8.75 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-RSTWSNOR.js\u001B[39m                 \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                              \u001B[2m | \u001B[22m  \u001B[36m4.75 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mspec-app-services-movie-service.js\u001B[39m\u001B[2m | \u001B[22m\u001B[2mspec-app-services-movie-service\u001B[22m\u001B[2m | \u001B[22m  \u001B[36m2.89 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-3L3Q3T5F.js\u001B[39m                 \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                              \u001B[2m | \u001B[22m  \u001B[36m1.54 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32minit-testbed.js\u001B[39m                   \u001B[2m | \u001B[22m\u001B[2minit-testbed\u001B[22m                   \u001B[2m | \u001B[22m  \u001B[36m1.21 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mvitest-mock-patch.js\u001B[39m              \u001B[2m | \u001B[22m\u001B[2mvitest-mock-patch\u001B[22m              \u001B[2m | \u001B[22m\u001B[36m974 bytes\u001B[39m\u001B[2m | \u001B[22m\r\n\r\n\u001B[1m \u001B[22m                                 \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m                  \u001B[2m | \u001B[22m \u001B[1m50.02 kB\u001B[22m\r\n\r\nApplication bundle generation complete. [3.278 seconds] - 2026-12-15T02:59:17.834Z\r\n\r\n\r\n\u001B[1m\u001B[30m\u001B[46m RUN \u001B[49m\u001B[39m\u001B[22m \u001B[36mv4.1.11 \u001B[39m\u001B[90mC:/Users/pedro/Desenvolvimento/ai-movie-searcher-frontend\u001B[39m\r\n\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m2 passed\u001B[39m\u001B[22m\u001B[90m (2)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m16 passed\u001B[39m\u001B[22m\u001B[90m (16)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 23:59:18\r\n\u001B[2m   Duration \u001B[22m 5.98s\u001B[2m (transform 360ms, setup 3.17s, import 892ms, tests 814ms, environment 4.99s)\u001B[22m\r\n\r\n",
+        "durationMs": 13634,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 16,
+          "testsPassed": 16,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "home-page-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022utf-8\u0022\u003E\n    \u003Ctitle\u003EAiMovieSearcherFrontend\u003C/title\u003E\n    \u003Cbase href=\u0022/\u0022\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/x-icon\u0022 href=\u0022favicon.ico\u0022\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin=\u0022\u0022\u003E\n    \u003Clink href=\u0022https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500\u0026amp;display=swap\u0022 rel=\u0022stylesheet\u0022\u003E\n    \u003Clink href=\u0022https://fonts.googleapis.com/icon?family=Material\u002BIcons\u0022 rel=\u0022stylesheet\u0022\u003E\n  \u003Clink rel=\u0022stylesheet\u0022 href=\u0022styles.css\u0022\u003E\u003Cstyle ng-app-id=\u0022ng\u0022\u003E@charset \u0022UTF-8\u0022;\n\n\n[_nghost-ng-c3835118982] {\n  display: block;\n  min-height: 100vh;\n  background:\n    radial-gradient(\n      circle at 50% 30%,\n      #111a2e 0%,\n      #080b12 70%,\n      #040508 100%);\n  color: #e2e8f0;\n  font-family:\n    \u0022Google Sans\u0022,\n    Roboto,\n    sans-serif;\n}\n.main-wrapper[_ngcontent-ng-c3835118982] {\n  max-width: 1300px;\n  margin: 0 auto;\n  padding: 40px 20px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n.hero-section[_ngcontent-ng-c3835118982] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  min-height: 60vh;\n  width: 100%;\n  transition: all 0.5s ease-in-out;\n}\n.hero-section.searched[_ngcontent-ng-c3835118982] {\n  min-height: auto;\n  margin-bottom: 40px;\n}\n.hero-section[_ngcontent-ng-c3835118982]   .welcome-title[_ngcontent-ng-c3835118982] {\n  font-size: 2.2rem;\n  font-weight: 600;\n  margin-bottom: 30px;\n  color: #f8fafc;\n  text-align: center;\n  line-height: 1.3;\n}\n.search-bar[_ngcontent-ng-c3835118982] {\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background: rgba(30, 41, 59, 0.7);\n  -webkit-backdrop-filter: blur(12px);\n  backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  border-radius: 50px;\n  padding: 8px 16px 8px 20px;\n  width: 100%;\n  max-width: 720px;\n  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);\n  transition: border-color 0.3s, box-shadow 0.3s;\n}\n.search-bar[_ngcontent-ng-c3835118982]:focus-within {\n  border-color: #3b82f6;\n  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);\n}\n.search-bar[_ngcontent-ng-c3835118982]   .search-icon[_ngcontent-ng-c3835118982] {\n  color: #94a3b8;\n  margin-right: 12px;\n}\n.search-bar[_ngcontent-ng-c3835118982]   input[_ngcontent-ng-c3835118982] {\n  flex: 1;\n  min-width: 0;\n  background: transparent;\n  border: none;\n  outline: none;\n  color: #f8fafc;\n  font-size: 1.05rem;\n}\n.search-bar[_ngcontent-ng-c3835118982]   input[_ngcontent-ng-c3835118982]::placeholder {\n  color: #64748b;\n}\n.search-bar[_ngcontent-ng-c3835118982]   .send-btn[_ngcontent-ng-c3835118982] {\n  background: #2563eb;\n  border: none;\n  border-radius: 50%;\n  width: 40px;\n  height: 40px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: #fff;\n  cursor: pointer;\n  transition: background 0.2s, transform 0.2s;\n}\n.search-bar[_ngcontent-ng-c3835118982]   .send-btn[_ngcontent-ng-c3835118982]:hover:not(:disabled) {\n  background: #3b82f6;\n  transform: scale(1.05);\n}\n.search-bar[_ngcontent-ng-c3835118982]   .send-btn[_ngcontent-ng-c3835118982]:disabled {\n  background: #334155;\n  color: #64748b;\n  cursor: not-allowed;\n}\n@media (max-width: 480px) {\n  .main-wrapper[_ngcontent-ng-c3835118982] {\n    padding-right: 16px;\n    padding-left: 16px;\n  }\n  .search-bar[_ngcontent-ng-c3835118982] {\n    padding-right: 8px;\n    padding-left: 12px;\n  }\n  .search-bar[_ngcontent-ng-c3835118982]   input[_ngcontent-ng-c3835118982] {\n    font-size: 1rem;\n  }\n}\n.loading-container[_ngcontent-ng-c3835118982] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 15px;\n  margin: 40px 0;\n  color: #94a3b8;\n}\n.results-container[_ngcontent-ng-c3835118982] {\n  width: 100%;\n}\n.movie-grid[_ngcontent-ng-c3835118982] {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));\n  gap: 24px;\n  width: 100%;\n}\n.movie-card[_ngcontent-ng-c3\n\u2026[truncated]",
+        "durationMs": 10983
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "ci"
+        ],
+        "cwd": "C:\\Users\\pedro\\Desenvolvimento\\ai-movie-searcher-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.21.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.19.0",
+        "cleanup": {
+          "RootProcessId": 2156,
+          "Completed": true,
+          "ProcessesObserved": 19,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\pedro\\Desenvolvimento\\ai-movie-searcher-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.21.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.19.0",
+        "cleanup": {
+          "RootProcessId": 20252,
+          "Completed": true,
+          "ProcessesObserved": 8,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test",
+          "--",
+          "--watch=false"
+        ],
+        "cwd": "C:\\Users\\pedro\\Desenvolvimento\\ai-movie-searcher-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.21.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.19.0",
+        "cleanup": {
+          "RootProcessId": 2920,
+          "Completed": true,
+          "ProcessesObserved": 14,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-page-responds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "start"
+        ],
+        "cwd": "C:\\Users\\pedro\\Desenvolvimento\\ai-movie-searcher-frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.21.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.19.0",
+        "cleanup": {
+          "RootProcessId": 22872,
+          "Completed": true,
+          "ProcessesObserved": 10,
+          "ProcessesTerminated": 6,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}
