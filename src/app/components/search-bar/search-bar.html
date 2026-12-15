@@ -1,0 +1,23 @@
+<section class="hero-section" [class.searched]="searched">
+  <h1 class="welcome-title">O que você quer assistir hoje?</h1>
+
+  <div class="search-bar">
+    <mat-icon class="search-icon">search</mat-icon>
+    <input
+      type="text"
+      [(ngModel)]="query"
+      (keyup.enter)="submitSearch()"
+      placeholder="Digite o título que procura ou uma breve descrição..."
+      [disabled]="disabled"
+    />
+    <button
+      class="send-btn"
+      type="button"
+      (click)="submitSearch()"
+      [disabled]="disabled || !query.trim()"
+      aria-label="Pesquisar"
+    >
+      <mat-icon>arrow_forward</mat-icon>
+    </button>
+  </div>
+</section>
