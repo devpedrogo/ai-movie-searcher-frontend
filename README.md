@@ -66,6 +66,11 @@ src/
     ├── app.config.server.ts# Configuração para SSR
     ├── app.routes.ts       # Rotas da aplicação
     ├── app.routes.server.ts# Estratégia de renderização do servidor
+    ├── components/
+    │   ├── search-bar/          # Entrada de busca e evento de pesquisa
+    │   ├── loading-indicator/   # Indicador de carregamento
+    │   ├── media-results/       # Grid e estado sem resultados
+    │   └── media-card/          # Cartão individual de filme ou série
     ├── models/
     │   └── movie-model.ts  # Contratos TypeScript para filmes e séries
     └── services/
@@ -76,7 +81,11 @@ src/
 
 | Camada | Responsabilidade |
 |---|---|
-| `App` | Interação do usuário, estados de interface e apresentação dos resultados |
+| `App` | Orquestra a busca e controla os estados de carregamento e resultados |
+| `SearchBar` | Entrada de texto e emissão da solicitação de busca |
+| `LoadingIndicator` | Apresentação do estado de carregamento |
+| `MediaResults` | Exibição da grade e do estado sem resultados |
+| `MediaCard` | Apresentação dos detalhes de um filme ou série |
 | `MovieService` | Construção das requisições HTTP e comunicação com o backend |
 | `MovieModel` | Tipagem da resposta da API e dos itens de mídia |
 | Angular Router | Estrutura preparada para expansão de páginas e rotas |
@@ -362,9 +371,10 @@ npm test -- --watch=false
 Os testes ficam próximos aos arquivos da funcionalidade:
 
 - [src/app/app.spec.ts](src/app/app.spec.ts)
+- Testes unitários dos componentes em `src/app/components/`
 - [src/app/services/movie-service.spec.ts](src/app/services/movie-service.spec.ts)
 
-O componente principal é testado quanto à validação da busca, estados de carregamento e erro, resultados vazios, exibição dos cards e URLs dos pôsteres. O serviço é testado quanto aos endpoints, parâmetros opcionais, respostas e erros HTTP.
+Os testes cobrem a validação e envio da busca, estados de carregamento e erro, resultados vazios, renderização dos cards, pôsteres e dados de filmes e séries. O serviço é testado quanto aos endpoints, parâmetros opcionais, respostas e erros HTTP.
 
 ---
 
