@@ -1,0 +1,14 @@
+<section class="results-container" *ngIf="mediaList.length > 0">
+  <div class="movie-grid">
+    <app-media-card *ngFor="let item of mediaList" [item]="item"></app-media-card>
+  </div>
+</section>
+
+<section
+  *ngIf="hasSearched && mediaList.length === 0"
+  class="no-results"
+  aria-live="polite"
+>
+  <mat-icon class="large-icon">movie_off</mat-icon>
+  <p>Nenhum filme ou série encontrado para esta pesquisa.</p>
+</section>
