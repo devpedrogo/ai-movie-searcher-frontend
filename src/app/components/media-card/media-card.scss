@@ -70,6 +70,7 @@
         color: #f59e0b;
       }
     }
+
   }
 
   .card-details {
@@ -104,6 +105,43 @@
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .movie-card {
+    border-radius: 12px;
+
+    .poster-wrapper {
+      height: auto;
+      aspect-ratio: 2 / 3;
+    }
+
+    .media-badge {
+      top: 8px;
+      left: 8px;
+      font-size: 0.65rem;
+      padding: 3px 7px;
+    }
+
+    .rating-badge {
+      bottom: 8px;
+      right: 8px;
+      padding: 3px 6px;
+    }
+
+    .card-details {
+      padding: 10px;
+
+      .movie-title {
+        font-size: 0.9rem;
+      }
+
+      .movie-overview {
+        font-size: 0.75rem;
+        -webkit-line-clamp: 2;
+      }
     }
   }
 }
