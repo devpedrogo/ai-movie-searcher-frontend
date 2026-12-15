@@ -356,13 +356,15 @@ O projeto utiliza o Vitest como executor de testes através do builder de testes
 Execute todos os testes unitários:
 
 ```bash
-npm test
+npm test -- --watch=false
 ```
 
 Os testes ficam próximos aos arquivos da funcionalidade:
 
 - [src/app/app.spec.ts](src/app/app.spec.ts)
 - [src/app/services/movie-service.spec.ts](src/app/services/movie-service.spec.ts)
+
+O componente principal é testado quanto à validação da busca, estados de carregamento e erro, resultados vazios, exibição dos cards e URLs dos pôsteres. O serviço é testado quanto aos endpoints, parâmetros opcionais, respostas e erros HTTP.
 
 ---
 
@@ -453,7 +455,7 @@ Para outros ambientes, pode ser interessante substituí-lo por uma variável de 
 - 🎬 Tela de detalhes de filme ou série.
 - 📚 Histórico de buscas e favoritos.
 - ⏳ Cancelamento de requisições com `switchMap`.
-- 🧪 Cobertura completa dos fluxos do componente e serviço.
+- 🧪 Ampliar a cobertura com testes de navegação e integração com o backend.
 
 ---
 
