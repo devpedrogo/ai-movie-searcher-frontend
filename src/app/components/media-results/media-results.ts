@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { TmdbMedia } from '../../models/movie-model';
@@ -14,4 +14,5 @@ import { MediaCard } from '../media-card/media-card';
 export class MediaResults {
   @Input() mediaList: TmdbMedia[] = [];
   @Input() hasSearched = false;
+  @Output() selectMedia = new EventEmitter<TmdbMedia>();
 }

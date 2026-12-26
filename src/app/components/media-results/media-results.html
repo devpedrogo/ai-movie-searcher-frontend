@@ -1,6 +1,6 @@
 <section class="results-container" *ngIf="mediaList.length > 0">
   <div class="movie-grid">
-    <app-media-card *ngFor="let item of mediaList" [item]="item"></app-media-card>
+    <app-media-card *ngFor="let item of mediaList" [item]="item" (select)="selectMedia.emit($event)"></app-media-card>
   </div>
 </section>
 
