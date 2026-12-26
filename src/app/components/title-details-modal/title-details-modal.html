@@ -1,0 +1,49 @@
+<div class="modal-backdrop" (click)="close.emit()">
+  <section class="details-modal" role="dialog" aria-modal="true" [attr.aria-label]="details?.title || media.displayTitle" (click)="$event.stopPropagation()">
+    <button class="close-button" type="button" aria-label="Fechar detalhes" (click)="close.emit()"><mat-icon>close</mat-icon></button>
+
+    <div *ngIf="loading" class="state-panel"><span class="spinner"></span><p>Carregando detalhes...</p></div>
+    <div *ngIf="!loading && failed" class="state-panel"><mat-icon>cloud_off</mat-icon><p>Não foi possível carregar os detalhes.</p><button class="retry-button" (click)="loadDetails()">Tentar novamente</button></div>
+
+    <ng-container *ngIf="!loading && !failed && details">
+      <div class="hero" [style.background-image]="details.backdrop_path ? 'linear-gradient(90deg, #080b12 0%, rgba(8,11,18,.92) 37%, rgba(8,11,18,.28) 100%), linear-gradient(0deg, #080b12 0%, transparent 65%), url(' + image(details.backdrop_path, 'w1280') + ')' : null">
+        <div class="hero-copy">
+          <span class="eyebrow">{{ details.media_type === 'movie' ? 'Filme' : 'Série' }}<span *ngIf="releaseYear"> · {{ releaseYear }}</span></span>
+          <h2>{{ details.title || media.displayTitle }}</h2>
+          <p class="original-title" *ngIf="details.original_title && details.original_title !== details.title">{{ details.original_title }}</p>
+          <p class="tagline" *ngIf="details.tagline">“{{ details.tagline }}”</p>
+          <div class="facts">
+            <span *ngIf="details.vote_average"><mat-icon>star</mat-icon>{{ details.vote_average | number:'1.1-1' }} <small>({{ details.vote_count | number }} votos)</small></span>
+            <span *ngIf="details.runtime_minutes"><mat-icon>schedule</mat-icon>{{ details.runtime_minutes }} min</span>
+            <span *ngIf="details.number_of_seasons"><mat-icon>live_tv</mat-icon>{{ details.number_of_seasons }} temporadas</span>
+            <span *ngIf="details.status"><mat-icon>info</mat-icon>{{ details.status }}</span>
+          </div>
+          <div class="genres" *ngIf="details.genres.length"><span *ngFor="let genre of details.genres">{{ genre.name }}</span></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <section class="overview-section"><h3>Sinopse</h3><p>{{ details.overview || 'Sinopse não disponível.' }}</p></section>
+
+        <section class="cast-section" *ngIf="details.cast.length"><h3>Elenco principal</h3><div class="cast-list">
+          <article class="cast-member" *ngFor="let person of details.cast | slice:0:12">
+            <img *ngIf="person.profile_path; else initials" [src]="image(person.profile_path, 'w185')!" [alt]="person.name" loading="lazy" />
+            <ng-template #initials><div class="avatar-placeholder">{{ person.name.charAt(0) }}</div></ng-template>
+            <div><strong>{{ person.name }}</strong><span>{{ person.character }}</span></div>
+          </article>
+        </div></section>
+
+        <section class="availability-section" *ngIf="details.watch_availability as availability">
+          <div class="section-heading"><div><h3>Onde assistir</h3><p *ngIf="availability.source">Disponibilidade em {{ availability.region }} · {{ availability.source }}</p></div>
+            <a *ngIf="availability.link" [href]="availability.link" target="_blank" rel="noopener noreferrer">Ver opções <mat-icon>open_in_new</mat-icon></a></div>
+          <ng-container *ngFor="let group of [{label: 'Assinatura', providers: availability.subscription}, {label: 'Grátis', providers: availability.free}, {label: 'Com anúncios', providers: availability.ads}, {label: 'Alugar', providers: availability.rent}, {label: 'Comprar', providers: availability.buy}]">
+            <div class="provider-group" *ngIf="providers(group.providers).length"><h4>{{ group.label }}</h4><div class="provider-list"><div class="provider" *ngFor="let provider of providers(group.providers)">
+              <img *ngIf="provider.logo_path" [src]="image(provider.logo_path, 'w92')!" [alt]="provider.provider_name" loading="lazy" /><span>{{ provider.provider_name }}</span>
+            </div></div></div>
+          </ng-container>
+          <p class="empty-availability" *ngIf="!availability.subscription.length && !availability.free.length && !availability.ads.length && !availability.rent.length && !availability.buy.length">Nenhuma opção de streaming encontrada para esta região.</p>
+        </section>
+      </div>
+    </ng-container>
+  </section>
+</div>
