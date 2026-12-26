@@ -6,7 +6,7 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { environment } from '../../environments/environment';
-import { TmdbSearchResponse } from '../models/movie-model';
+import { TitleDetails, TmdbSearchResponse } from '../models/movie-model';
 import { MovieService } from './movie-service';
 
 describe('MovieService', () => {
@@ -93,5 +93,27 @@ describe('MovieService', () => {
     });
 
     expect(receivedError).toMatchObject({ status: 503 });
+  });
+
+  it('loads title details using media type, id, and region', () => {
+    const details: TitleDetails = {
+      id: 27205, media_type: 'movie', title: 'A Origem', original_title: 'Inception',
+      overview: 'Uma ideia pode mudar tudo.', tagline: 'Sua mente é a cena do crime.',
+      genres: [{ id: 1, name: 'Ficção científica' }], poster_path: '/poster.jpg',
+      backdrop_path: '/backdrop.jpg', release_date: '2010-07-16', first_air_date: null,
+      runtime_minutes: 148, episode_runtime_minutes: [], number_of_seasons: null,
+      number_of_episodes: null, status: 'Released', vote_average: 8.4, vote_count: 1000,
+      cast: [], watch_availability: null,
+    };
+    let result: TitleDetails | undefined;
+    service.getTitleDetails('movie', 27205).subscribe((value) => (result = value));
+
+    const request = httpTestingController.expectOne(
+      (req) => req.url === `${environment.apiUrl.replace('/search', '/titles')}/movie/27205`,
+    );
+    expect(request.request.method).toBe('GET');
+    expect(request.request.params.get('region')).toBe('BR');
+    request.flush(details);
+    expect(result).toEqual(details);
   });
 });
