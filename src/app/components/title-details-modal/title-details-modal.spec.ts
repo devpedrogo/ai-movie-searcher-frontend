@@ -8,6 +8,7 @@ import { TitleDetailsModal } from './title-details-modal';
 describe('TitleDetailsModal', () => {
   let fixture: ComponentFixture<TitleDetailsModal>;
   let movieService: { getTitleDetails: ReturnType<typeof vi.fn> };
+  let originalBodyOverflow: string;
   const media: TmdbMedia = {
     id: 27205, media_type: 'movie', overview: '', poster_path: null,
     vote_average: 8.4, displayTitle: 'A Origem', displayDate: '2010-07-16',
@@ -28,6 +29,7 @@ describe('TitleDetailsModal', () => {
   };
 
   beforeEach(async () => {
+    originalBodyOverflow = document.body.style.overflow;
     movieService = { getTitleDetails: vi.fn().mockReturnValue(of(details)) };
     await TestBed.configureTestingModule({
       imports: [TitleDetailsModal],
@@ -82,5 +84,13 @@ describe('TitleDetailsModal', () => {
     const closeSpy = vi.spyOn(fixture.componentInstance.close, 'emit');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(closeSpy).toHaveBeenCalled();
+  });
+
+  it('locks page scrolling while open and restores it when destroyed', () => {
+    expect(document.body.style.overflow).toBe('hidden');
+
+    fixture.destroy();
+
+    expect(document.body.style.overflow).toBe(originalBodyOverflow);
   });
 });
