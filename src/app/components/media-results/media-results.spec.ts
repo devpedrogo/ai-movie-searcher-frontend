@@ -48,4 +48,15 @@ describe('MediaResults', () => {
     expect(fixture.nativeElement.querySelector('.no-results')).toBeNull();
     expect(fixture.nativeElement.querySelector('.results-container')).toBeNull();
   });
+
+  it('emits the selected media when a result card is activated', () => {
+    fixture.componentInstance.mediaList = [media];
+    fixture.detectChanges();
+    const selected: TmdbMedia[] = [];
+    fixture.componentInstance.selectMedia.subscribe((value) => selected.push(value));
+
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.movie-card')!.click();
+
+    expect(selected).toEqual([media]);
+  });
 });

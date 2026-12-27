@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { TmdbSearchResponse } from '../models/movie-model';
+import { TitleDetails, TmdbSearchResponse } from '../models/movie-model';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -9,6 +9,7 @@ import { environment } from '../../environments/environment';
 })
 export class MovieService {
   private apiUrl = environment.apiUrl;
+  private titlesApiUrl = environment.apiUrl.replace(/\/search\/?$/, '/titles');
 
   constructor(private http: HttpClient) {}
 
@@ -25,5 +26,10 @@ export class MovieService {
   searchWithAi(prompt: string): Observable<TmdbSearchResponse> {
     const params = new HttpParams().set('prompt', prompt);
     return this.http.get<TmdbSearchResponse>(`${this.apiUrl}/ai`, { params });
+  }
+
+  getTitleDetails(type: string, id: number, region = 'BR'): Observable<TitleDetails> {
+    const params = new HttpParams().set('region', region);
+    return this.http.get<TitleDetails>(`${this.titlesApiUrl}/${encodeURIComponent(type)}/${id}`, { params });
   }
 }

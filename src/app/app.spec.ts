@@ -7,7 +7,7 @@ import { App } from './app';
 
 describe('App', () => {
   let fixture: ComponentFixture<App>;
-  let movieService: { searchWithAi: ReturnType<typeof vi.fn> };
+  let movieService: { searchWithAi: ReturnType<typeof vi.fn>; getTitleDetails: ReturnType<typeof vi.fn> };
 
   const media: TmdbMedia = {
     id: 1,
@@ -27,7 +27,7 @@ describe('App', () => {
   });
 
   beforeEach(async () => {
-    movieService = { searchWithAi: vi.fn() };
+    movieService = { searchWithAi: vi.fn(), getTitleDetails: vi.fn() };
 
     await TestBed.configureTestingModule({
       imports: [App],
@@ -110,6 +110,30 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('.movie-title')?.textContent?.trim()).toBe(
       'Interstellar',
     );
+  });
+
+  it('opens and closes the details modal for a selected search result', () => {
+    movieService.searchWithAi.mockReturnValue(of(response([media])));
+    movieService.getTitleDetails.mockReturnValue(of({
+      id: 1, media_type: 'movie', title: 'Interstellar', original_title: 'Interstellar',
+      overview: 'A journey through space.', tagline: null, genres: [], poster_path: null,
+      backdrop_path: null, release_date: '2014-11-07', first_air_date: null,
+      runtime_minutes: 169, episode_runtime_minutes: [], number_of_seasons: null,
+      number_of_episodes: null, status: 'Released', vote_average: 8.5, vote_count: 10,
+      cast: [], watch_availability: null,
+    }));
+    fixture.componentInstance.onSearch('Interstellar');
+    fixture.detectChanges();
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.movie-card')!.click();
+    fixture.detectChanges();
+
+    expect(movieService.getTitleDetails).toHaveBeenCalledWith('movie', 1);
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.hero h2')?.textContent?.trim()).toBe('Interstellar');
+
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.close-button')!.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
   });
 
   it('shows a connection error when the search request fails', () => {

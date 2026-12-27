@@ -11,5 +11,7 @@
     *ngIf="!isLoading"
     [mediaList]="mediaList"
     [hasSearched]="hasSearched"
+    (selectMedia)="openDetails($event)"
   />
+  <app-title-details-modal *ngIf="selectedMedia" [media]="selectedMedia" (close)="closeDetails()" />
 </div>

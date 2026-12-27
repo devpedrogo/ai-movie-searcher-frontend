@@ -1,4 +1,4 @@
-<article class="movie-card">
+<article class="movie-card" tabindex="0" role="button" (click)="select.emit(item)" (keydown.enter)="select.emit(item)" (keydown.space)="$event.preventDefault(); select.emit(item)" [attr.aria-label]="'Ver detalhes de ' + item.displayTitle">
   <div class="poster-wrapper">
     <img
       [src]="getPosterUrl(item.poster_path)"

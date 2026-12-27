@@ -6,11 +6,12 @@ import { finalize } from 'rxjs';
 import { LoadingIndicator } from './components/loading-indicator/loading-indicator';
 import { MediaResults } from './components/media-results/media-results';
 import { SearchBar } from './components/search-bar/search-bar';
+import { TitleDetailsModal } from './components/title-details-modal/title-details-modal';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, LoadingIndicator, MediaResults, SearchBar],
+  imports: [CommonModule, LoadingIndicator, MediaResults, SearchBar, TitleDetailsModal],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
@@ -18,6 +19,7 @@ export class App {
   isLoading: boolean = false;
   hasSearched: boolean = false;
   mediaList: TmdbMedia[] = [];
+  selectedMedia: TmdbMedia | null = null;
 
   constructor(
     private movieService: MovieService,
@@ -49,5 +51,13 @@ export class App {
         alert('Erro ao conectar com o servidor backend. Verifique o console.');
       }
     });
+  }
+
+  openDetails(media: TmdbMedia) {
+    this.selectedMedia = media;
+  }
+
+  closeDetails() {
+    this.selectedMedia = null;
   }
 }
