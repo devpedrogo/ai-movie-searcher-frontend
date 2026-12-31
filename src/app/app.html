@@ -5,13 +5,43 @@
     (search)="onSearch($event)"
   />
 
+  <button class="back-home" type="button" *ngIf="hasSearched" (click)="returnToHome()">
+    <span aria-hidden="true">←</span> Voltar à tela inicial
+  </button>
+
   <app-loading-indicator *ngIf="isLoading" />
 
+  <section class="browse-section" *ngIf="!hasSearched" aria-label="Explorar catálogo">
+    <div class="browse-heading">
+      <div class="type-switch" role="group" aria-label="Tipo de conteúdo">
+        <button type="button" [class.active]="selectedType === 'movie'" [attr.aria-pressed]="selectedType === 'movie'" (click)="selectType('movie')">Filmes</button>
+        <button type="button" [class.active]="selectedType === 'tv'" [attr.aria-pressed]="selectedType === 'tv'" (click)="selectType('tv')">Séries</button>
+      </div>
+    </div>
+
+    <div class="genre-list" role="group" aria-label="Categorias; deslize para ver mais">
+      <button type="button" class="genre-chip" [class.active]="selectedGenreId === null"
+        [attr.aria-pressed]="selectedGenreId === null" (click)="selectGenre(null)">Em alta</button>
+      <button type="button" class="genre-chip" *ngFor="let genre of genres"
+        [class.active]="selectedGenreId === genre.id" [attr.aria-pressed]="selectedGenreId === genre.id"
+        (click)="selectGenre(genre.id)">{{ genre.name }}</button>
+    </div>
+    <p class="browse-error" *ngIf="genreError" role="status">{{ genreError }}</p>
+
+    <p class="browse-error" *ngIf="browseError" role="alert">{{ browseError }}</p>
+    <p class="browse-empty" *ngIf="!isBrowseLoading && !browseError && mediaList.length === 0">Nenhum título encontrado.</p>
+  </section>
+
+  <app-loading-indicator *ngIf="!hasSearched && isBrowseLoading && mediaList.length === 0" />
   <app-media-results
     *ngIf="!isLoading"
     [mediaList]="mediaList"
     [hasSearched]="hasSearched"
     (selectMedia)="openDetails($event)"
   />
+  <button class="load-more" type="button" *ngIf="!hasSearched && currentPage < totalPages && mediaList.length"
+    [disabled]="isBrowseLoading" (click)="loadMore()">
+    {{ isLoadingMore ? 'Carregando…' : 'Carregar mais' }}
+  </button>
   <app-title-details-modal *ngIf="selectedMedia" [media]="selectedMedia" (close)="closeDetails()" />
 </div>

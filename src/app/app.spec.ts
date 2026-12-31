@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, Subject, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TmdbMedia, TmdbSearchResponse } from './models/movie-model';
+import { Genre, TmdbMedia, TmdbSearchResponse } from './models/movie-model';
 import { MovieService } from './services/movie-service';
 import { App } from './app';
 
 describe('App', () => {
   let fixture: ComponentFixture<App>;
-  let movieService: { searchWithAi: ReturnType<typeof vi.fn>; getTitleDetails: ReturnType<typeof vi.fn> };
+  let movieService: { searchWithAi: ReturnType<typeof vi.fn>; getTitleDetails: ReturnType<typeof vi.fn>; getGenres: ReturnType<typeof vi.fn>; discover: ReturnType<typeof vi.fn> };
 
   const media: TmdbMedia = {
     id: 1,
@@ -27,7 +27,10 @@ describe('App', () => {
   });
 
   beforeEach(async () => {
-    movieService = { searchWithAi: vi.fn(), getTitleDetails: vi.fn() };
+    movieService = {
+      searchWithAi: vi.fn(), getTitleDetails: vi.fn(),
+      getGenres: vi.fn().mockReturnValue(of([])), discover: vi.fn().mockReturnValue(of(response())),
+    };
 
     await TestBed.configureTestingModule({
       imports: [App],
@@ -51,6 +54,36 @@ describe('App', () => {
     expect(element.querySelector<HTMLInputElement>('.search-bar input')).toBeTruthy();
   });
 
+  it('loads popular movies and genres on the home screen', () => {
+    const genres: Genre[] = [{ id: 28, name: 'Ação' }];
+    movieService.getGenres.mockReturnValue(of(genres));
+    movieService.discover.mockReturnValue(of(response([media])));
+    expect(movieService.getGenres).toHaveBeenCalledWith('movie');
+    expect(movieService.discover).toHaveBeenCalledWith('movie', 1, undefined);
+    fixture.componentInstance.selectType('tv');
+    fixture.detectChanges();
+
+    expect(movieService.getGenres).toHaveBeenLastCalledWith('tv');
+    expect(fixture.nativeElement.querySelector('.genre-chip')?.textContent?.trim()).toBe('Em alta');
+    expect(fixture.nativeElement.querySelector('.movie-title')?.textContent?.trim()).toBe('Interstellar');
+  });
+
+  it('changes media type, filters genres, and loads another page', () => {
+    const genres: Genre[] = [{ id: 28, name: 'Ação' }];
+    movieService.getGenres.mockReturnValue(of(genres));
+    movieService.discover.mockReturnValue(of({ ...response([media]), total_pages: 2 }));
+    const app = fixture.componentInstance;
+
+    app.selectType('tv');
+    app.selectGenre(28);
+    app.loadMore();
+
+    expect(movieService.getGenres).toHaveBeenLastCalledWith('tv');
+    expect(movieService.discover).toHaveBeenLastCalledWith('tv', 2, 28);
+    app.selectGenre(null);
+    expect(movieService.discover).toHaveBeenLastCalledWith('tv', 1, undefined);
+  });
+
   it('does not request results for a blank query', () => {
     fixture.componentInstance.onSearch('   ');
 
@@ -69,6 +102,22 @@ describe('App', () => {
     element.querySelector<HTMLButtonElement>('.send-btn')!.click();
 
     expect(movieService.searchWithAi).toHaveBeenCalledWith('Interstellar');
+  });
+
+  it('returns from search results to the home catalog', () => {
+    movieService.searchWithAi.mockReturnValue(of(response([media])));
+    movieService.discover.mockReturnValue(of(response()));
+
+    fixture.componentInstance.onSearch('Interstellar');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.back-home')).toBeTruthy();
+
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.back-home')!.click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.hasSearched).toBe(false);
+    expect(fixture.nativeElement.querySelector('.back-home')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.browse-section')).toBeTruthy();
   });
 
   it('shows loading state while the search request is pending', () => {

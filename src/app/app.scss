@@ -15,9 +15,98 @@
   align-items: center;
 }
 
+.browse-section {
+  width: 100%;
+  margin: 4px 0 24px;
+}
+
+.back-home {
+  align-self: flex-start;
+  margin: -14px 0 18px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  font: inherit;
+  cursor: pointer;
+
+  span { margin-right: 6px; }
+  &:hover { color: #fff; }
+  &:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; border-radius: 4px; }
+}
+
+.browse-heading {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.type-switch {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.68);
+}
+
+.type-switch button, .genre-chip {
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #cbd5e1;
+  padding: 7px 13px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover { color: #fff; }
+  &:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+  &.active { color: #fff; background: #2563eb; }
+}
+
+.genre-list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 2px 2px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.genre-chip {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.2);
+  padding: 7px 14px;
+  font-size: 0.9rem;
+}
+
+.genre-chip.active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+.browse-error, .browse-empty { color: #94a3b8; margin: 18px 0; }
+.browse-error { color: #fca5a5; }
+.load-more {
+  display: block;
+  margin: 24px auto 0;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.72);
+  color: #cbd5e1;
+  padding: 9px 15px;
+  font: inherit;
+  cursor: pointer;
+}
+.load-more:disabled { opacity: 0.65; cursor: wait; }
+
 @media (max-width: 480px) {
   .main-wrapper {
     padding-right: 16px;
     padding-left: 16px;
   }
+
 }
