@@ -6,7 +6,7 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { environment } from '../../environments/environment';
-import { TitleDetails, TmdbSearchResponse } from '../models/movie-model';
+import { Genre, TitleDetails, TmdbSearchResponse } from '../models/movie-model';
 import { MovieService } from './movie-service';
 
 describe('MovieService', () => {
@@ -76,6 +76,42 @@ describe('MovieService', () => {
 
     request.flush(response);
     expect(result).toEqual(response);
+  });
+
+  it('loads genres for the selected media type', () => {
+    const genres: Genre[] = [{ id: 28, name: 'Ação' }];
+    let result: Genre[] | undefined;
+    service.getGenres('movie').subscribe((value) => (result = value));
+
+    const request = httpTestingController.expectOne(
+      (req) => req.url === `${environment.apiUrl.replace(/\/search\/?$/, '')}/genres`,
+    );
+    expect(request.request.params.get('type')).toBe('movie');
+    request.flush(genres);
+    expect(result).toEqual(genres);
+  });
+
+  it('discovers popular titles with type and page and optionally a genre', () => {
+    service.discover('tv', 2, 10765).subscribe();
+
+    const request = httpTestingController.expectOne(
+      (req) => req.url === `${environment.apiUrl.replace(/\/search\/?$/, '')}/discover`,
+    );
+    expect(request.request.params.get('type')).toBe('tv');
+    expect(request.request.params.get('page')).toBe('2');
+    expect(request.request.params.get('genreId')).toBe('10765');
+    request.flush(response);
+  });
+
+  it('omits genreId for popular titles', () => {
+    service.discover('movie').subscribe();
+    const request = httpTestingController.expectOne(
+      (req) => req.url === `${environment.apiUrl.replace(/\/search\/?$/, '')}/discover`,
+    );
+    expect(request.request.params.get('type')).toBe('movie');
+    expect(request.request.params.get('page')).toBe('1');
+    expect(request.request.params.has('genreId')).toBe(false);
+    request.flush(response);
   });
 
   it('forwards HTTP errors to subscribers', () => {
