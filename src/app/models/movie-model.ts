@@ -25,6 +25,10 @@ export interface TitleGenre {
   name: string;
 }
 
+export type MediaType = 'movie' | 'tv';
+
+export type Genre = TitleGenre;
+
 export interface TitleCastMember {
   id: number;
   name: string;
